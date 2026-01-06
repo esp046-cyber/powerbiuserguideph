@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power BI Guide 2026 - Filipino Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+            color: #e0e0e0;
+            padding: 1%;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f2c811 0%, #e6a500 100%);
+            color: #000;
+            padding: 8px 1%;
+            text-align: center;
+            border-radius: 6px;
+            margin-bottom: 1%;
+            box-shadow: 0 2px 8px rgba(242, 200, 17, 0.3);
+        }
+
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .header p {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: #2d2d2d;
+            margin-bottom: 1%;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #404040;
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            border-color: #f2c811;
+        }
+
+        .section-header {
+            background: #3a3a3a;
+            padding: 10px 1%;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .section-header:active {
+            background: #454545;
+        }
+
+        .section-header h2 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f2c811;
+        }
+
+        .section-header .icon {
+            font-size: 16px;
+            transition: transform 0.3s ease;
+            color: #f2c811;
+        }
+
+        .section-header.active .icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 1%;
+        }
+
+        .section-content.active {
+            max-height: 5000px;
+            padding: 1%;
+        }
+
+        .subsection {
+            margin-bottom: 12px;
+            padding: 8px;
+            background: #252525;
+            border-radius: 4px;
+            border-left: 3px solid #f2c811;
+        }
+
+        .subsection h3 {
+            font-size: 13px;
+            color: #f2c811;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .subsection p {
+            font-size: 12px;
+            color: #c0c0c0;
+            margin-bottom: 6px;
+        }
+
+        .subsection ul {
+            margin-left: 16px;
+            margin-top: 6px;
+        }
+
+        .subsection li {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-bottom: 4px;
+        }
+
+        .code-block {
+            background: #1a1a1a;
+            padding: 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: #4ec9b0;
+            margin: 6px 0;
+            overflow-x: auto;
+            border: 1px solid #404040;
+        }
+
+        .tip {
+            background: #1a3a1a;
+            border-left: 3px solid #4caf50;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .tip strong {
+            color: #4caf50;
+        }
+
+        .tagalog {
+            color: #f2c811;
+            font-style: italic;
+            font-size: 11px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 1%;
+            padding: 12px 1%;
+            background: #2d2d2d;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #808080;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f2c811;
+            color: #000;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        .example {
+            background: #1a1a2e;
+            border-left: 3px solid #0f3460;
+            padding: 8px;
+            margin: 6px 0;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .example strong {
+            color: #16c0f0;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 13px;
+            }
+            .header h1 {
+                font-size: 15px;
+            }
+            .section-header h2 {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Power BI User Guide 2026</h1>
+        <p>Filipino Edition • Gabay para sa mga Pilipinong Users</p>
+    </div>
+
+    <!-- Section 1: Getting Started -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2>🚀 Getting Started (Pagsisimula)</h2>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>1. What is Power BI?</h3>
+                <p>Power BI ay isang business analytics tool na ginagamit para mag-analyze ng data at gumawa ng interactive reports at dashboards.</p>
+                <p><span class="tagalog">Tagalog:</span> Tableau ng Datos, Dashboard, Ulat</p>
+            </div>
+
+            <div class="subsection">
+                <h3>2. Power BI Components</h3>
+                <ul>
+                    <li><strong>Power BI Desktop</strong> - Windows application para sa paglikha ng reports</li>
+                    <li><strong>Power BI Service</strong> - Cloud-based service (app.powerbi.com)</li>
+                    <li><strong>Power BI Mobile</strong> - Mobile apps para sa iOS at Android</li>
+                    <li><strong>Power BI Gateway</strong> - Para sa on-premises data connections</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>3. Creating Your First Report</h3>
+                <p><span class="badge">STEP 1</span> I-download at i-install ang Power BI Desktop (Free)</p>
+                <p><span class="badge">STEP 2</span> I-click ang "Get Data" sa Home ribbon</p>
+                <p><span class="badge">STEP 3</span> Piliin ang data source (Excel, SQL, CSV, etc.)</p>
+                <p><span class="badge">STEP 4</span> I-drag ang fields sa canvas para gumawa ng visuals</p>
+                
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Magsimula sa simple visuals tulad ng bar chart o table. Puwedeng i-customize later!
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>4. Interface Overview</h3>
+                <ul>
+                    <li><strong>Report View</strong> - Dito ka gumagawa ng visualizations</li>
+                    <li><strong>Data View</strong> - Makikita mo ang table data</li>
+                    <li><strong>Model View</strong> - Para sa relationships ng tables</li>
+                    <li><strong>Fields Pane</strong> - Listahan ng available fields (kanan)</li>
+                    <li><strong>Visualizations Pane</strong> - Chart types at formatting (kanan)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Data Modeling -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2>🗂️ Data Modeling (Pag-modelo ng Datos)</h2>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>1. Connecting Data Sources</h3>
+                <p>Common data sources para sa Pilipinas:</p>
+                <ul>
+                    <li><strong>Excel Files</strong> - Sales reports, inventory lists</li>
+                    <li><strong>SQL Server</strong> - Company databases</li>
+                    <li><strong>CSV Files</strong> - Exported data mula sa accounting software</li>
+                    <li><strong>SharePoint</strong> - Collaborative Excel files</li>
+                    <li><strong>Web APIs</strong> - Online data sources</li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Halimbawa:</strong> Kung may sales data ka sa Excel at customer info sa SQL Server, puwede mong i-combine ang dalawang ito sa Power BI.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>2. Table Relationships</h3>
+                <p>Relationships ay nag-connect ng tables gamit ang common fields.</p>
+                <p><span class="badge">Types</span></p>
+                <ul>
+                    <li><strong>One-to-Many (1:*)</strong> - Most common (e.g., 1 Customer : Many Orders)</li>
+                    <li><strong>Many-to-One (*:1)</strong> - Same logic, reversed direction</li>
+                    <li><strong>Many-to-Many (*:*)</strong> - Advanced scenarios</li>
+                </ul>
+                
+                <div class="tip">
+                    <strong>💡 Best Practice:</strong> Gumawa ng Calendar table at i-connect sa lahat ng date fields para consistent ang time intelligence.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>3. Data Transformation (Power Query)</h3>
+                <p>I-click ang "Transform Data" para mag-clean at mag-reshape ng data.</p>
+                <p><span class="badge">Common Tasks</span></p>
+                <ul>
+                    <li>Remove blank rows o duplicate entries</li>
+                    <li>Change data types (text → number → date)</li>
+                    <li>Split columns (e.g., "Juan Dela Cruz" → "Juan" + "Dela Cruz")</li>
+                    <li>Filter rows based sa conditions</li>
+                    <li>Merge o Append queries</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Filipino Example:</strong> Kung may column ka na "₱12,500.00" as text, i-transform mo ito into number type by removing "₱" at commas.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>4. Calculated Columns vs Measures</h3>
+                <p><strong>Calculated Column:</strong> Bawat row may value, stored sa table</p>
+                <div class="code-block">Profit = Sales[Revenue] - Sales[Cost]</div>
+                
+                <p><strong>Measure:</strong> Calculated on-the-fly, hindi stored</p>
+                <div class="code-block">Total Sales = SUM(Sales[Amount])</div>
+                
+                <div class="tip">
+                    <strong>💡 Rule:</strong> Gamitin ang Measures para sa aggregations (SUM, AVG, COUNT). Mas efficient!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Visualizations -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2>📈 Visualizations (Mga Biswal)</h2>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>1. Common Chart Types</h3>
+                <ul>
+                    <li><strong>Bar/Column Chart</strong> - Para sa comparison (e.g., sales per region)</li>
+                    <li><strong>Line Chart</strong> - Para sa trends over time</li>
+                    <li><strong>Pie/Donut Chart</strong> - Para sa percentages (iwasan kung maraming categories)</li>
+                    <li><strong>Card</strong> - Para sa single important number (KPI)</li>
+                    <li><strong>Table/Matrix</strong> - Para sa detailed data</li>
+                    <li><strong>Map</strong> - Geographic data (Philippine provinces/cities)</li>
+                    <li><strong>Gauge</strong> - Para sa target vs actual</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>2. Formatting Visuals</h3>
+                <p>I-click ang visual, then sa Format pane (paint roller icon):</p>
+                <ul>
+                    <li><strong>Title:</strong> Lagyan ng descriptive title (e.g., "2026 Q1 Sales - NCR Region")</li>
+                    <li><strong>Data Labels:</strong> I-turn on para makita ang exact values</li>
+                    <li><strong>Colors:</strong> Gumamit ng brand colors ng company</li>
+                    <li><strong>Legend:</strong> I-position sa right o bottom</li>
+                    <li><strong>Background:</strong> Light color para hindi masyadong distraction</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Para sa Philippine Peso, i-format as "₱#,##0" sa data labels. Example: ₱125,000
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>3. Slicers and Filters</h3>
+                <p><strong>Slicer:</strong> Interactive filter na visible sa report page</p>
+                <p><span class="badge">Use Cases</span></p>
+                <ul>
+                    <li>Filter by Date (Year, Quarter, Month)</li>
+                    <li>Filter by Region (NCR, Luzon, Visayas, Mindanao)</li>
+                    <li>Filter by Product Category</li>
+                    <li>Filter by Customer Type (Retail, Wholesale)</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Scenario:</strong> Gumawa ng dropdown slicer para sa "Branch Location" para makita ng managers ang performance ng kanilang specific branch.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>4. Drill-Down & Drill-Through</h3>
+                <p><strong>Drill-Down:</strong> I-click ang category para makita ang details (e.g., Year → Quarter → Month)</p>
+                <p><strong>Drill-Through:</strong> Right-click sa data point → "Drill through" para makita ang detailed page</p>
+                
+                <div class="tip">
+                    <strong>💡 Best Practice:</strong> Gumawa ng "Details" page na hidden. I-setup ang drill-through para automatic navigation.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>5. Filipino-Specific Formatting</h3>
+                <p><span class="badge">Currency</span> Use "₱" symbol (PHP)</p>
+                <div class="code-block">Format: ₱#,##0.00</div>
+                
+                <p><span class="badge">Date</span> Common format: "DD/MM/YYYY" or "MMM DD, YYYY"</p>
+                <div class="code-block">Example: 06/01/2026 or Jan 06, 2026</div>
+                
+                <p><span class="badge">Numbers</span> Use comma separator for thousands</p>
+                <div class="code-block">1,234,567 instead of 1234567</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: DAX Formulas -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2>🧮 DAX Formulas (Mga Formula)</h2>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>1. Basic DAX Functions</h3>
+                <p><strong>SUM</strong> - Add all values</p>
+                <div class="code-block">Total Sales = SUM(Sales[Amount])</div>
+                
+                <p><strong>AVERAGE</strong> - Get average</p>
+                <div class="code-block">Avg Order = AVERAGE(Orders[OrderValue])</div>
+                
+                <p><strong>COUNT / COUNTROWS</strong> - Count items</p>
+                <div class="code-block">Total Customers = COUNTROWS(Customers)</div>
+                
+                <p><strong>MIN / MAX</strong> - Smallest/Largest value</p>
+                <div class="code-block">Highest Sale = MAX(Sales[Amount])</div>
+            </div>
+
+            <div class="subsection">
+                <h3>2. Time Intelligence</h3>
+                <p>Kailangan ng Date table para gumana!</p>
+                
+                <p><strong>Year-to-Date (YTD)</strong></p>
+                <div class="code-block">YTD Sales = TOTALYTD(SUM(Sales[Amount]), Calendar[Date])</div>
+                
+                <p><strong>Previous Year</strong></p>
+                <div class="code-block">PY Sales = CALCULATE(SUM(Sales[Amount]), SAMEPERIODLASTYEAR(Calendar[Date]))</div>
+                
+                <p><strong>Growth %</strong></p>
+                <div class="code-block">Growth % = DIVIDE([Total Sales] - [PY Sales], [PY Sales], 0)</div>
+
+                <div class="example">
+                    <strong>Real Example:</strong> Kung ang 2025 sales mo ay ₱5M at 2026 ay ₱6M, ang growth mo ay 20%.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>3. CALCULATE Function</h3>
+                <p>Pinaka-powerful function sa DAX. Nag-modify ng filter context.</p>
+                
+                <p><strong>Basic syntax:</strong></p>
+                <div class="code-block">Result = CALCULATE([Measure], Filter1, Filter2, ...)</div>
+                
+                <p><strong>Example - Sales ng NCR only:</strong></p>
+                <div class="code-block">NCR Sales = CALCULATE(SUM(Sales[Amount]), Customers[Region] = "NCR")</div>
+                
+                <p><strong>Example - Sales ng Top 10 Customers:</strong></p>
+                <div class="code-block">Top10Sales = CALCULATE(SUM(Sales[Amount]), TOPN(10, Customers, [Total Sales]))</div>
+
+                <div class="tip">
+                    <strong>💡 Pro Tip:</strong> Gumawa ng measures para sa bawat region (NCR, Luzon, Visayas, Mindanao) para madali ang comparison.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>4. Common Filipino Business Measures</h3>
+                
+                <p><strong>Sales with VAT (12%)</strong></p>
+                <div class="code-block">Sales_with_VAT = [Total Sales] * 1.12</div>
+                
+                <p><strong>Profit Margin %</strong></p>
+                <div class="code-block">Profit Margin = DIVIDE([Total Profit], [Total Sales], 0)</div>
+                
+                <p><strong>Average Transaction Value</strong></p>
+                <div class="code-block">Avg Transaction = DIVIDE([Total Sales], [Transaction Count], 0)</div>
+                
+                <p><strong>Customer Count (Active)</strong></p>
+                <div class="code-block">Active Customers = CALCULATE(COUNTROWS(Customers), Customers[Status] = "Active")</div>
+
+                <div class="example">
+                    <strong>Halimbawa:</strong> Kung may ₱1,000,000 sales ka without VAT, with VAT = ₱1,120,000
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>5. IF Statements & Logic</h3>
+                <p><strong>Simple IF:</strong></p>
+                <div class="code-block">Performance = IF([Total Sales] >= 1000000, "Excellent", "Needs Improvement")</div>
+                
+                <p><strong>Multiple conditions (SWITCH):</strong></p>
+                <div class="code-block">Rating = SWITCH(TRUE(),
+    [Total Sales] >= 5000000, "5-Star",
+    [Total Sales] >= 3000000, "4-Star",
+    [Total Sales] >= 1000000, "3-Star",
+    "Below Target"
+)</div>
+
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Gumamit ng SWITCH instead of nested IF para mas readable ang code.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: Publishing & Sharing -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2>🌐 Publishing & Sharing (Pagbabahagi)</h2>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>1. Publishing to Power BI Service</h3>
+                <p><span class="badge">STEP 1</span> I-click ang "Publish" button sa Home ribbon (Power BI Desktop)</p>
+                <p><span class="badge">STEP 2</span> Mag-sign in sa Power BI account mo</p>
+                <p><span class="badge">STEP 3</span> Piliin ang workspace (My Workspace o shared workspace)</p>
+                <p><span class="badge">STEP 4</span> Wait for upload to complete</p>
+                <p><span class="badge">STEP 5</span> I-click ang link para ma-open sa web browser</p>
+
+                <div class="tip">
+                    <strong>💡 Note:</strong> Kailangan ng Power BI Pro o Premium license para mag-share ng reports sa ibang users.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>2. Sharing Reports</h3>
+                <p><strong>Method 1: Direct Share</strong></p>
+                <ul>
+                    <li>I-open ang report sa Power BI Service</li>
+                    <li>I-click ang "Share" button</li>
+                    <li>I-enter ang email ng recipient</li>
+                    <li>Set permissions (Can view / Can edit)</li>
+                </ul>
+
+                <p><strong>Method 2: Create App</strong></p>
+                <ul>
+                    <li>I-group ang multiple reports sa isang App</li>
+                    <li>Publish App at i-share sa organization</li>
+                    <li>Users can install sa kanilang Power BI mobile app</li>
+                </ul>
+
+                <p><strong>Method 3: Embed in Website</strong></p>
+                <ul>
+                    <li>Get embed code mula sa report</li>
+                    <li>Paste sa company intranet o SharePoint</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>3. Scheduled Refresh</h3>
+                <p>Para automatic ang pag-update ng data:</p>
+                <p><span class="badge">SETUP</span></p>
+                <ul>
+                    <li>I-configure ang Gateway (kung on-premises data)</li>
+                    <li>Sa Power BI Service, go to Dataset Settings</li>
+                    <li>Enable "Scheduled refresh"</li>
+                    <li>Set time at frequency (daily, weekly, etc.)</li>
+                    <li>I-test ang connection</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Common Setup:</strong> Refresh daily at 6:00 AM para updated ang report bago mag-start ang work day.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>4. Row-Level Security (RLS)</h3>
+                <p>Para kontrolin kung sino ang makakakita ng specific data:</p>
+                <p><span class="badge">SCENARIO</span> Regional managers dapat makita lang ang data ng kanilang region</p>
+                
+                <p><strong>Setup sa Power BI Desktop:</strong></p>
+                <ul>
+                    <li>Modeling tab → Manage Roles</li>
+                    <li>Create role (e.g., "NCR Manager")</li>
+                    <li>Add filter: [Region] = "NCR"</li>
+                    <li>Test using "View as Roles"</li>
+                </ul>
+
+                <p><strong>Assign sa Power BI Service:</strong></p>
+                <ul>
+                    <li>Dataset Security → Add members sa role</li>
+                    <li>Type email ng user</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 Best Practice:</strong> Gumawa ng role per region para hindi ka mag-create ng maraming roles manually.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>5. Mobile Optimization</h3>
+                <p>Para sa Power BI Mobile app users:</p>
+                <ul>
+                    <li>Sa Power BI Desktop: View → Mobile Layout</li>
+                    <li>I-drag ang important visuals sa phone screen</li>
+                    <li>I-resize para kasya sa mobile</li>
+                    <li>I-test sa actual mobile device</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Tip for Filipino Users:</strong> Mobile data ay limited sa Pilipinas. I-optimize ang images at visuals para mabilis mag-load kahit sa slow connection.
+                </example>
+            </div>
+
+            <div class="subsection">
+                <h3>6. Export Options</h3>
+                <p><strong>Export to PDF</strong> - Para sa printed reports</p>
+                <p><strong>Export to PowerPoint</strong> - Para sa presentations</p>
+                <p><strong>Export Data</strong> - Excel format, underlying data</p>
+                <p><strong>Subscribe</strong> - Automatic email ng snapshot (daily/weekly)</p>
+
+                <div class="tip">
+                    <strong>💡 Common Use:</strong> I-setup ang email subscription para automatic ang distribution sa management every Monday morning.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 6: Tips & Best Practices -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2>⭐ Tips & Best Practices (Mga Payo)</h2>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>1. Performance Optimization</h3>
+                <ul>
+                    <li>Avoid importing unnecessary columns - select only what you need</li>
+                    <li>Use Import mode instead ng DirectQuery (kung possible)</li>
+                    <li>Remove unused tables at columns</li>
+                    <li>Disable auto date/time hierarchy kung hindi kailangan</li>
+                    <li>Use integers instead of strings para sa IDs</li>
+                    <li>Limit visuals per page (max 10-15)</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>2. Design Guidelines</h3>
+                <ul>
+                    <li><strong>Consistent Colors:</strong> Gumamit ng company brand colors</li>
+                    <li><strong>White Space:</strong> Huwag punuin ang buong page, maglagay ng spacing</li>
+                    <li><strong>Hierarchy:</strong> Most important KPIs dapat naka-highlight sa taas</li>
+                    <li><strong>Font Size:</strong> Minimum 10pt para readable sa mobile</li>
+                    <li><strong>Labels:</strong> Clear at descriptive titles (avoid "Chart 1", "Table 2")</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>3. Common Mistakes (Iwasan)</h3>
+                <ul>
+                    <li>❌ Sobrang daming pie charts - use bar charts instead</li>
+                    <li>❌ Hindi aligned ang visuals - use gridlines</li>
+                    <li>❌ Walang context - lagyan ng reference lines o targets</li>
+                    <li>❌ Complex DAX formulas na mahirap maintainan</li>
+                    <li>❌ Hindi nag-tetest ng RLS before publishing</li>
+                    <li>❌ Walang documentation - lagyan ng comments ang measures</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>4. Data Governance</h3>
+                <ul>
+                    <li>Set naming conventions (e.g., "fct_Sales", "dim_Customer")</li>
+                    <li>Document data sources at refresh schedules</li>
+                    <li>Create a data dictionary para sa measures</li>
+                    <li>Regular audit ng user access at permissions</li>
+                    <li>Backup ng .pbix files sa secure location</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 Recommendation:</strong> Gumawa ng "Data Dictionary" page sa report na naka-hide. Dito mo i-list lahat ng measures at definitions.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>5. Filipino Business Context</h3>
+                <p><strong>Common KPIs sa Pilipinas:</strong></p>
+                <ul>
+                    <li><strong>Same Store Sales Growth (SSSG)</strong> - Para sa retail</li>
+                    <li><strong>Average Transaction Value</strong> - E-commerce at retail</li>
+                    <li><strong>Gross Margin %</strong> - Profitability metric</li>
+                    <li><strong>Inventory Turnover</strong> - Warehouse efficiency</li>
+                    <li><strong>Customer Retention Rate</strong> - Loyalty programs</li>
+                    <li><strong>Sales per Square Meter</strong> - Store performance</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Retail Example:</strong> Kung SM department store, important ang "Sales per SQM" para i-compare ang performance ng different branches na may different sizes.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>6. Collaboration Tips</h3>
+                <ul>
+                    <li>Use Workspaces para sa team collaboration</li>
+                    <li>Set up deployment pipelines (Dev → Test → Prod)</li>
+                    <li>Regular review meetings with stakeholders</li>
+                    <li>Create user documentation / training materials</li>
+                    <li>Encourage feedback through comments feature</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 7: Troubleshooting -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2>🔧 Troubleshooting (Pag-aayos ng Problema)</h2>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>1. Data Refresh Errors</h3>
+                <p><strong>Problem:</strong> "Unable to refresh" error</p>
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Check if Gateway is online at running</li>
+                    <li>Verify credentials sa data source</li>
+                    <li>Test connection sa Power BI Desktop first</li>
+                    <li>Check if file path or server name changed</li>
+                    <li>Look at detailed error message sa refresh history</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 Quick Fix:</strong> Try to refresh manually first sa Power BI Service. Kung gumana, problema sa schedule settings lang.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>2. Slow Report Performance</h3>
+                <p><strong>Problem:</strong> Report takes too long to load</p>
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Reduce number of visuals per page (aim for 5-7)</li>
+                    <li>Avoid high cardinality columns sa slicers</li>
+                    <li>Use aggregated tables para sa summary data</li>
+                    <li>Check DAX measures - avoid complex calculations</li>
+                    <li>Enable query reduction sa Settings</li>
+                    <li>Use Performance Analyzer to identify bottlenecks</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>3. DAX Errors</h3>
+                <p><strong>Problem:</strong> Formula returns blank or error</p>
+                <p><strong>Common Issues:</strong></p>
+                <ul>
+                    <li><strong>Circular Dependency</strong> - Measure references itself</li>
+                    <li><strong>Missing Relationships</strong> - Tables are not connected</li>
+                    <li><strong>Division by Zero</strong> - Use DIVIDE function instead of "/"</li>
+                    <li><strong>Wrong Context</strong> - Use CALCULATE to modify filters</li>
+                    <li><strong>Data Type Mismatch</strong> - Check if text vs number</li>
+                </ul>
+
+                <div class="code-block">// Bad: Total / Count (error if Count = 0)
+Average = [Total Sales] / [Order Count]
+
+// Good: Returns 0 if division by zero
+Average = DIVIDE([Total Sales], [Order Count], 0)</div>
+            </div>
+
+            <div class="subsection">
+                <h3>4. Visual Not Showing Data</h3>
+                <p><strong>Problem:</strong> Chart is blank or shows "No data"</p>
+                <p><strong>Checklist:</strong></p>
+                <ul>
+                    <li>✓ Check if slicer filters are too restrictive</li>
+                    <li>✓ Verify data exists sa underlying table</li>
+                    <li>✓ Look at Filters pane - Visual, Page, Report level</li>
+                    <li>✓ Check if relationship is active (solid line)</li>
+                    <li>✓ Ensure measure is not returning BLANK()</li>
+                    <li>✓ Try clearing all filters temporarily</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>5. Can't Publish Report</h3>
+                <p><strong>Problem:</strong> Publish button is grayed out or fails</p>
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Check if naka-login ka sa Power BI account</li>
+                    <li>Verify you have Power BI Pro license</li>
+                    <li>Save .pbix file first before publishing</li>
+                    <li>Check file size (max 1GB for Pro, 10GB for Premium)</li>
+                    <li>Remove live connections if not needed</li>
+                    <li>Try publishing to different workspace</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>6. Gateway Issues</h3>
+                <p><strong>Problem:</strong> Can't connect to on-premises data</p>
+                <p><strong>Steps:</strong></p>
+                <ul>
+                    <li>Verify Gateway service is running (Windows Services)</li>
+                    <li>Check network connectivity to data source</li>
+                    <li>Update Gateway to latest version</li>
+                    <li>Test connection using Gateway app</li>
+                    <li>Check firewall settings (port 443 should be open)</li>
+                    <li>Verify credentials are correct at updated</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 For IT Admins:</strong> Gateway should be installed sa dedicated server, hindi sa personal laptop. Server dapat always on.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 8: Advanced Topics -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2>🚀 Advanced Topics (Advanced na Paksa)</h2>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>1. Power BI Dataflows</h3>
+                <p>Dataflows allow you to prepare and reuse data across multiple reports.</p>
+                <p><strong>Benefits:</strong></p>
+                <ul>
+                    <li>Centralized data transformation (ETL)</li>
+                    <li>Single source of truth para sa organization</li>
+                    <li>Reusable entities across workspaces</li>
+                    <li>Scheduled refresh independent of reports</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Use Case:</strong> Create a "Sales Master" dataflow na ginagamit ng Marketing, Finance, at Operations teams.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>2. Composite Models</h3>
+                <p>Combine Import and DirectQuery modes sa single model.</p>
+                <p><strong>Scenario:</strong> Import small dimension tables, DirectQuery for large fact tables</p>
+                <p><strong>Advantage:</strong> Balance between performance at real-time data</p>
+            </div>
+
+            <div class="subsection">
+                <h3>3. Incremental Refresh</h3>
+                <p>Refresh only new/changed data instead of entire dataset.</p>
+                <p><strong>Setup Requirements:</strong></p>
+                <ul>
+                    <li>Define RangeStart at RangeEnd parameters</li>
+                    <li>Filter table based on date column</li>
+                    <li>Configure incremental refresh policy</li>
+                    <li>Requires Power BI Premium or Pro with Premium capacity</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 When to Use:</strong> Large datasets (millions of rows) na slow ang full refresh. Halimbawa: 5 years of daily transaction data.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>4. Python & R Integration</h3>
+                <p>Use Python or R scripts sa Power BI Desktop.</p>
+                <p><strong>Capabilities:</strong></p>
+                <ul>
+                    <li>Advanced analytics (machine learning, forecasting)</li>
+                    <li>Custom visualizations (matplotlib, ggplot2)</li>
+                    <li>Data transformation using pandas/dplyr</li>
+                    <li>Statistical analysis</li>
+                </ul>
+
+                <div class="code-block"># Python example - Load data
+import pandas as pd
+dataset = pd.read_csv('sales.csv')
+dataset['Profit'] = dataset['Revenue'] - dataset['Cost']</div>
+            </div>
+
+            <div class="subsection">
+                <h3>5. Custom Visuals (AppSource)</h3>
+                <p>Download additional chart types mula sa AppSource:</p>
+                <ul>
+                    <li><strong>Bullet Chart</strong> - Target vs actual with ranges</li>
+                    <li><strong>Sankey Diagram</strong> - Flow visualization</li>
+                    <li><strong>Word Cloud</strong> - Text frequency</li>
+                    <li><strong>Timeline Slicer</strong> - Better date filtering</li>
+                    <li><strong>Chiclet Slicer</strong> - Image-based filters</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>⚠️ Caution:</strong> Test custom visuals thoroughly. Some may have performance issues o compatibility problems.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>6. Power BI REST API</h3>
+                <p>Programmatic access sa Power BI Service.</p>
+                <p><strong>Use Cases:</strong></p>
+                <ul>
+                    <li>Automate report deployment</li>
+                    <li>Embed reports sa custom applications</li>
+                    <li>Manage users at permissions via script</li>
+                    <li>Extract usage analytics</li>
+                    <li>Trigger dataset refreshes programmatically</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Developer Scenario:</strong> Build a custom portal where users can view Power BI reports with single sign-on.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 9: Resources -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2>📚 Resources & Learning (Mga Sanggunian)</h2>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>1. Official Microsoft Resources</h3>
+                <ul>
+                    <li><strong>Power BI Documentation</strong> - docs.microsoft.com/power-bi</li>
+                    <li><strong>Power BI Blog</strong> - Latest features at updates</li>
+                    <li><strong>Power BI Community</strong> - Forum para sa questions</li>
+                    <li><strong>Microsoft Learn</strong> - Free training paths</li>
+                    <li><strong>Power BI YouTube Channel</strong> - Video tutorials</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>2. Certification Path</h3>
+                <p><strong>PL-300: Microsoft Power BI Data Analyst</strong></p>
+                <ul>
+                    <li>Entry-level certification para sa Power BI</li>
+                    <li>Covers: Data preparation, modeling, visualization, deployment</li>
+                    <li>Exam cost: ~$165 USD (₱9,000+)</li>
+                    <li>Recommended: 6+ months hands-on experience</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 Study Tip:</strong> Practice with real datasets from your company. Hands-on experience is the best teacher!
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>3. Filipino Power BI Community</h3>
+                <ul>
+                    <li><strong>Facebook Groups</strong> - "Power BI Users Philippines"</li>
+                    <li><strong>LinkedIn Groups</strong> - Network with local professionals</li>
+                    <li><strong>Meetups</strong> - Check Microsoft User Group Philippines</li>
+                    <li><strong>Local Training</strong> - Workshops sa Metro Manila</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>4. Practice Datasets</h3>
+                <p>Sample data para sa practice:</p>
+                <ul>
+                    <li><strong>AdventureWorks</strong> - Microsoft's sample database</li>
+                    <li><strong>Superstore</strong> - Retail sales data</li>
+                    <li><strong>Contoso</strong> - Fictional company data</li>
+                    <li><strong>Philippine Data</strong> - PSA, Bangko Sentral open data</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Project Idea:</strong> Download PSA population data at gumawa ng interactive map ng Philippine provinces with demographics.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>5. Recommended YouTube Channels</h3>
+                <ul>
+                    <li><strong>Guy in a Cube</strong> - Microsoft Power BI team members</li>
+                    <li><strong>SQLBI</strong> - Advanced DAX tutorials</li>
+                    <li><strong>Curbal</strong> - Beginner-friendly tutorials</li>
+                    <li><strong>Enterprise DNA</strong> - Complex scenarios</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>6. Books & Guides</h3>
+                <ul>
+                    <li>"The Definitive Guide to DAX" - Marco Russo & Alberto Ferrari</li>
+                    <li>"Microsoft Power BI Complete Reference" - Comprehensive guide</li>
+                    <li>"Supercharge Power BI" - Matt Allington</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 10: Retail Industry Guide -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2>🏬 Retail Industry Guide (Gabay para sa Retail)</h2>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>1. Key Retail Metrics for Philippines</h3>
+                <p><span class="badge">Essential KPIs</span></p>
+                
+                <p><strong>Sales Performance:</strong></p>
+                <ul>
+                    <li><strong>Total Sales</strong> - Daily/Weekly/Monthly revenue</li>
+                    <li><strong>Same Store Sales Growth (SSSG)</strong> - Year-over-year comparison</li>
+                    <li><strong>Sales per Square Meter</strong> - Space efficiency</li>
+                    <li><strong>Sales per Employee</strong> - Staff productivity</li>
+                    <li><strong>Average Transaction Value (ATV)</strong> - Basket size</li>
+                </ul>
+
+                <div class="code-block">// Same Store Sales Growth
+SSSG = 
+VAR CurrentSales = [Total Sales]
+VAR PYSales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+VAR Growth = DIVIDE(CurrentSales - PYSales, PYSales, 0)
+RETURN Growth
+
+// Average Transaction Value
+ATV = DIVIDE([Total Sales], [Transaction Count], 0)
+
+// Sales per SQM (requires Store table with area)
+Sales per SQM = DIVIDE([Total Sales], SUM(Stores[AreaSQM]), 0)</div>
+
+                <div class="example">
+                    <strong>Example:</strong> SM Dept Store - Branch A: ₱50K sales, 100 SQM = ₱500/SQM vs Branch B: ₱40K sales, 60 SQM = ₱667/SQM. Branch B is more efficient!
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>2. Inventory Management Metrics</h3>
+                <p><strong>Stock Health Indicators:</strong></p>
+                <ul>
+                    <li><strong>Inventory Turnover</strong> - How fast products sell</li>
+                    <li><strong>Days of Inventory</strong> - Stock coverage in days</li>
+                    <li><strong>Stock-Out Rate</strong> - % of time product unavailable</li>
+                    <li><strong>Slow-Moving Items</strong> - Products with low turnover</li>
+                    <li><strong>Dead Stock Value</strong> - Unsold inventory cost</li>
+                </ul>
+
+                <div class="code-block">// Inventory Turnover Ratio
+Inventory Turnover = 
+DIVIDE(
+    [Cost of Goods Sold],
+    AVERAGE(Inventory[Value]),
+    0
+)
+
+// Days of Inventory
+Days of Inventory = 
+DIVIDE(365, [Inventory Turnover], 0)
+
+// Stock-Out Rate
+Stock Out % = 
+DIVIDE(
+    CALCULATE(COUNTROWS(Sales), Sales[StockStatus] = "Out of Stock"),
+    COUNTROWS(Sales),
+    0
+)</div>
+
+                <div class="tip">
+                    <strong>💡 Philippine Context:</strong> Para sa sari-sari stores, ideal inventory turnover is 30-45 days. Mas mabilis = fresher products, less spoilage!
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>3. Customer Analytics</h3>
+                <p><strong>Understanding Filipino Shoppers:</strong></p>
+                <ul>
+                    <li><strong>Customer Count</strong> - Foot traffic / unique buyers</li>
+                    <li><strong>Conversion Rate</strong> - Visitors who purchase</li>
+                    <li><strong>Repeat Customer Rate</strong> - Loyalty indicator</li>
+                    <li><strong>Items per Transaction</strong> - Basket composition</li>
+                    <li><strong>Return Rate</strong> - Product quality indicator</li>
+                </ul>
+
+                <div class="code-block">// Conversion Rate
+Conversion Rate = 
+DIVIDE(
+    [Transaction Count],
+    [Store Visitors],
+    0
+)
+
+// Repeat Customer Rate
+Repeat Customer % = 
+VAR TotalCustomers = DISTINCTCOUNT(Sales[CustomerID])
+VAR RepeatCustomers = 
+    CALCULATE(
+        DISTINCTCOUNT(Sales[CustomerID]),
+        FILTER(
+            VALUES(Sales[CustomerID]),
+            CALCULATE(COUNTROWS(Sales)) > 1
+        )
+    )
+RETURN DIVIDE(RepeatCustomers, TotalCustomers, 0)
+
+// Average Items per Transaction
+Items per Transaction = 
+DIVIDE(
+    SUM(Sales[Quantity]),
+    [Transaction Count],
+    0
+)</div>
+
+                <div class="example">
+                    <strong>Filipino Shopping Behavior:</strong> Payday weeks (15th & 30th) show 40-60% higher foot traffic. Use slicers to analyze "Payday vs Non-Payday" periods!
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>4. Product Performance Analysis</h3>
+                <p><strong>Best Sellers & Slow Movers:</strong></p>
+                
+                <div class="code-block">// ABC Analysis Classification
+Product Class = 
+VAR ProductSales = [Total Sales]
+VAR TotalSales = CALCULATE([Total Sales], ALL(Products))
+VAR CumulativePercent = 
+    CALCULATE(
+        DIVIDE(
+            SUMX(
+                FILTER(
+                    ALL(Products),
+                    [Total Sales] >= ProductSales
+                ),
+                [Total Sales]
+            ),
+            TotalSales
+        )
+    )
+RETURN
+    SWITCH(
+        TRUE(),
+        CumulativePercent <= 0.80, "A - Top Sellers",
+        CumulativePercent <= 0.95, "B - Medium Movers",
+        "C - Slow Movers"
+    )
+
+// Product Contribution %
+Product Contribution = 
+DIVIDE(
+    [Total Sales],
+    CALCULATE([Total Sales], ALL(Products)),
+    0
+)</div>
+
+                <div class="tip">
+                    <strong>💡 Pareto Principle:</strong> Usually, 20% ng products = 80% ng sales. Focus on these "A" items for inventory at promotion!
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>5. Seasonal & Promotional Analysis</h3>
+                <p><strong>Philippine Retail Calendar:</strong></p>
+                <ul>
+                    <li><strong>Payday Effect</strong> - 15th & end of month spikes</li>
+                    <li><strong>Christmas Rush</strong> - Sept to Dec ("Ber months")</li>
+                    <li><strong>Back to School</strong> - June peak</li>
+                    <li><strong>Valentine's Day</strong> - February 14</li>
+                    <li><strong>Graduation Season</strong> - March-April</li>
+                    <li><strong>13th Month Pay</strong> - December shopping surge</li>
+                </ul>
+
+                <div class="code-block">// Payday Indicator (calculated column in Date table)
+Is Payday Week = 
+VAR DayOfMonth = DAY('Date'[Date])
+RETURN
+    IF(
+        OR(
+            AND(DayOfMonth >= 13, DayOfMonth <= 17),
+            AND(DayOfMonth >= 28, DayOfMonth <= 31)
+        ),
+        "Payday Week",
+        "Regular Week"
+    )
+
+// Christmas Season Flag
+Is Ber Month = 
+IF(
+    MONTH('Date'[Date]) >= 9,
+    "Ber Months (Sept-Dec)",
+    "Regular Months"
+)
+
+// Promo Performance
+Promo Uplift % = 
+VAR PromoSales = CALCULATE([Total Sales], Sales[HasPromo] = TRUE())
+VAR RegularSales = CALCULATE([Total Sales], Sales[HasPromo] = FALSE())
+VAR AvgRegular = DIVIDE(RegularSales, COUNTROWS(FILTER(Sales, Sales[HasPromo] = FALSE())))
+VAR AvgPromo = DIVIDE(PromoSales, COUNTROWS(FILTER(Sales, Sales[HasPromo] = TRUE())))
+RETURN DIVIDE(AvgPromo - AvgRegular, AvgRegular, 0)</div>
+            </div>
+
+            <div class="subsection">
+                <h3>6. Store Comparison Dashboard</h3>
+                <p><strong>Multi-Branch Analysis:</strong></p>
+                <ul>
+                    <li>Sales by Branch (NCR vs Provincial)</li>
+                    <li>Top performing branches</li>
+                    <li>Bottom 10% branches needing attention</li>
+                    <li>Regional trends (Luzon/Visayas/Mindanao)</li>
+                    <li>Store size vs performance correlation</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Use Case:</strong> Minimart chain with 50 branches across Metro Manila. Use map visual to show geographic distribution colored by sales performance.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>7. Payment Method Analysis</h3>
+                <p><strong>Growing Digital Payments in PH:</strong></p>
+                <ul>
+                    <li>Cash vs Card vs E-wallet (GCash, Maya, ShopeePay)</li>
+                    <li>Average transaction by payment type</li>
+                    <li>Payment method trends over time</li>
+                    <li>Installment vs full payment</li>
+                </ul>
+
+                <div class="code-block">// Payment Mix
+Cash % = 
+DIVIDE(
+    CALCULATE([Total Sales], Sales[PaymentMethod] = "Cash"),
+    [Total Sales],
+    0
+)
+
+Digital Payment % = 
+DIVIDE(
+    CALCULATE(
+        [Total Sales],
+        Sales[PaymentMethod] IN {"GCash", "Maya", "Card", "Bank Transfer"}
+    ),
+    [Total Sales],
+    0
+)</div>
+
+                <div class="tip">
+                    <strong>💡 Trend:</strong> E-wallet adoption growing 30%+ yearly in PH. Track digital payment % monthly to measure modernization!
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>8. Markdown & Discount Analysis</h3>
+                <p><strong>Profitability Protection:</strong></p>
+                
+                <div class="code-block">// Gross Margin with Discounts
+Gross Margin = 
+VAR Revenue = [Total Sales]
+VAR COGS = [Cost of Goods Sold]
+VAR Discounts = [Total Discounts]
+RETURN DIVIDE(Revenue - COGS - Discounts, Revenue, 0)
+
+// Discount Impact
+Discount Impact = 
+DIVIDE(
+    [Total Discounts],
+    [Total Sales] + [Total Discounts], // Original price before discount
+    0
+)
+
+// Average Discount %
+Avg Discount = 
+AVERAGEX(
+    FILTER(Sales, Sales[Discount] > 0),
+    Sales[DiscountPercent]
+)</div>
+            </div>
+
+            <div class="subsection">
+                <h3>9. Sample Retail Dashboard Layout</h3>
+                <p><strong>Recommended Report Structure:</strong></p>
+                <p><span class="badge">PAGE 1</span> <strong>Executive Summary</strong></p>
+                <ul>
+                    <li>Total Sales (Card visual) with YoY comparison</li>
+                    <li>Transaction Count</li>
+                    <li>Average Transaction Value</li>
+                    <li>Sales Trend (Line chart - last 12 months)</li>
+                    <li>Top 5 Products (Bar chart)</li>
+                    <li>Sales by Branch (Map or Bar chart)</li>
+                </ul>
+
+                <p><span class="badge">PAGE 2</span> <strong>Product Analysis</strong></p>
+                <ul>
+                    <li>Product performance matrix</li>
+                    <li>ABC classification</li>
+                    <li>Category breakdown</li>
+                    <li>Slow-moving items alert</li>
+                </ul>
+
+                <p><span class="badge">PAGE 3</span> <strong>Inventory Dashboard</strong></p>
+                <ul>
+                    <li>Current stock levels</li>
+                    <li>Turnover metrics</li>
+                    <li>Reorder alerts</li>
+                    <li>Dead stock report</li>
+                </ul>
+
+                <p><span class="badge">PAGE 4</span> <strong>Customer Insights</strong></p>
+                <ul>
+                    <li>Customer demographics</li>
+                    <li>Repeat purchase rate</li>
+                    <li>Loyalty program performance</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 11: Tutorial - Build Sales Dashboard -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <h2>🎓 Tutorial: Build Sales Dashboard from Scratch</h2>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>Overview: What We'll Build</h3>
+                <p>We'll create a complete Sales Dashboard for a fictional Filipino retail company "Sari-Sari Plus" with 10 branches across Metro Manila.</p>
+                
+                <p><strong>Dashboard Features:</strong></p>
+                <ul>
+                    <li>📊 Total Sales, Transactions, Average Order Value</li>
+                    <li>📈 Monthly sales trend with target line</li>
+                    <li>🏆 Top 5 products and bottom 5 products</li>
+                    <li>🗺️ Sales by branch location</li>
+                    <li>🎯 Interactive filters (Date, Branch, Product Category)</li>
+                    <li>💰 Profit margin analysis</li>
+                </ul>
+
+                <p><strong>Time Required:</strong> 45-60 minutes</p>
+                <p><strong>Skill Level:</strong> Beginner to Intermediate</p>
+            </div>
+
+            <div class="subsection">
+                <h3>STEP 1: Prepare Sample Data</h3>
+                <p><span class="badge">Option A</span> Create sample data in Excel</p>
+                <p>Create 3 Excel sheets:</p>
+                
+                <p><strong>Sheet 1: Sales_Data</strong></p>
+                <ul>
+                    <li>TransactionID (1001, 1002, 1003...)</li>
+                    <li>Date (01/01/2024 to 06/01/2026)</li>
+                    <li>BranchID (BR001 to BR010)</li>
+                    <li>ProductID (PROD001 to PROD050)</li>
+                    <li>Quantity (1 to 10)</li>
+                    <li>UnitPrice (₱50 to ₱5000)</li>
+                    <li>Discount (0% to 20%)</li>
+                    <li>PaymentMethod (Cash, GCash, Card)</li>
+                </ul>
+
+                <p><strong>Sheet 2: Branches</strong></p>
+                <ul>
+                    <li>BranchID (BR001...)</li>
+                    <li>BranchName (Quezon City, Makati, Manila...)</li>
+                    <li>Region (NCR)</li>
+                    <li>AreaSQM (50 to 200)</li>
+                    <li>Manager (Juan Dela Cruz, Maria Santos...)</li>
+                </ul>
+
+                <p><strong>Sheet 3: Products</strong></p>
+                <ul>
+                    <li>ProductID (PROD001...)</li>
+                    <li>ProductName (Rice 25kg, Cooking Oil, Sardines...)</li>
+                    <li>Category (Groceries, Beverages, Personal Care...)</li>
+                    <li>Cost (Unit cost for margin calculation)</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 Quick Tip:</strong> Use Excel formulas to generate sample data quickly. Para sa random dates: =RANDBETWEEN(DATE(2024,1,1), DATE(2026,1,6))
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>STEP 2: Load Data into Power BI</h3>
+                <p><span class="badge">2.1</span> Open Power BI Desktop</p>
+                <p><span class="badge">2.2</span> Click "Get Data" → Excel</p>
+                <p><span class="badge">2.3</span> Navigate to your Excel file</p>
+                <p><span class="badge">2.4</span> Select all 3 sheets (Sales_Data, Branches, Products)</p>
+                <p><span class="badge">2.5</span> Click "Transform Data" to open Power Query</p>
+
+                <p><strong>Data Cleaning Steps:</strong></p>
+                <ul>
+                    <li>Remove any blank rows</li>
+                    <li>Set correct data types (Date = Date, Numbers = Whole Number or Decimal)</li>
+                    <li>Check for duplicates in ID columns</li>
+                    <li>Trim extra spaces in text fields</li>
+                    <li>Click "Close & Apply"</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>STEP 3: Create Data Model</h3>
+                <p><span class="badge">3.1</span> Click "Model View" (left sidebar, 3rd icon)</p>
+                
+                <p><strong>Create Relationships:</strong></p>
+                <ul>
+                    <li>Drag Sales_Data[BranchID] → Branches[BranchID]</li>
+                    <li>Drag Sales_Data[ProductID] → Products[ProductID]</li>
+                    <li>Both should be "Many to One (*:1)" relationships</li>
+                    <li>Verify "Active" (solid line, not dotted)</li>
+                </ul>
+
+                <p><span class="badge">3.2</span> Create Calendar Table (Important!)</p>
+                <p>Go to "Modeling" tab → "New Table"</p>
+                
+                <div class="code-block">Calendar = 
+ADDCOLUMNS(
+    CALENDAR(DATE(2024,1,1), DATE(2026,12,31)),
+    "Year", YEAR([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "MonthNum", MONTH([Date]),
+    "Quarter", "Q" & QUARTER([Date]),
+    "Day", DAY([Date]),
+    "Weekday", FORMAT([Date], "DDD"),
+    "YearMonth", FORMAT([Date], "YYYY-MM")
+)</div>
+
+                <p><span class="badge">3.3</span> Mark as Date Table</p>
+                <ul>
+                    <li>Right-click Calendar table</li>
+                    <li>Select "Mark as date table"</li>
+                    <li>Choose [Date] column</li>
+                </ul>
+
+                <p><span class="badge">3.4</span> Link Calendar to Sales</p>
+                <ul>
+                    <li>Drag Calendar[Date] → Sales_Data[Date]</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>STEP 4: Create Measures</h3>
+                <p>Right-click Sales_Data table → "New Measure"</p>
+                
+                <p><strong>Basic Measures:</strong></p>
+                <div class="code-block">// 1. Total Sales
+Total Sales = 
+SUMX(
+    Sales_Data,
+    Sales_Data[Quantity] * Sales_Data[UnitPrice] * (1 - Sales_Data[Discount])
+)
+
+// 2. Total Cost
+Total Cost = 
+SUMX(
+    Sales_Data,
+    Sales_Data[Quantity] * RELATED(Products[Cost])
+)
+
+// 3. Gross Profit
+Gross Profit = [Total Sales] - [Total Cost]
+
+// 4. Profit Margin %
+Profit Margin = DIVIDE([Gross Profit], [Total Sales], 0)
+
+// 5. Transaction Count
+Transaction Count = DISTINCTCOUNT(Sales_Data[TransactionID])
+
+// 6. Average Transaction Value
+ATV = DIVIDE([Total Sales], [Transaction Count], 0)
+
+// 7. Items Sold
+Items Sold = SUM(Sales_Data[Quantity])</div>
+
+                <p><strong>Time Intelligence Measures:</strong></p>
+                <div class="code-block">// 8. Previous Year Sales
+PY Sales = 
+CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR(Calendar[Date])
+)
+
+// 9. YoY Growth %
+YoY Growth = 
+DIVIDE(
+    [Total Sales] - [PY Sales],
+    [PY Sales],
+    0
+)
+
+// 10. Sales Target (assuming 10% growth)
+Sales Target = [PY Sales] * 1.10</div>
+
+                <div class="tip">
+                    <strong>💡 Organize:</strong> Create a "Measures" folder. Right-click measures → Display Folder → Type "📊 Sales Metrics"
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>STEP 5: Build Dashboard Page 1 - Overview</h3>
+                <p><span class="badge">5.1</span> Add Cards for KPIs (Top row)</p>
+                <ul>
+                    <li>Insert 4 Card visuals</li>
+                    <li>Card 1: Total Sales (format as ₱#,##0)</li>
+                    <li>Card 2: Transaction Count</li>
+                    <li>Card 3: ATV (format as ₱#,##0)</li>
+                    <li>Card 4: Profit Margin (format as 0.0%)</li>
+                </ul>
+
+                <p><strong>Format Cards:</strong></p>
+                <ul>
+                    <li>Title: ON, descriptive text (e.g., "Total Sales - 2026")</li>
+                    <li>Data Label: Large font (32-40pt)</li>
+                    <li>Background: Light color (#F5F5F5)</li>
+                    <li>Border: Subtle (1px, #CCCCCC)</li>
+                </ul>
+
+                <p><span class="badge">5.2</span> Add Line Chart - Sales Trend</p>
+                <ul>
+                    <li>X-axis: Calendar[YearMonth]</li>
+                    <li>Y-axis: Total Sales</li>
+                    <li>Add 2nd Y-axis: Sales Target (different color/line style)</li>
+                    <li>Enable data labels for last data point</li>
+                    <li>Title: "Monthly Sales vs Target"</li>
+                </ul>
+
+                <p><span class="badge">5.3</span> Add Bar Chart - Top 5 Products</p>
+                <div class="code-block">// Create measure for Top 5 filter
+Top 5 Products Sales = 
+IF(
+    RANKX(
+        ALL(Products[ProductName]),
+        [Total Sales],
+        ,
+        DESC
+    ) <= 5,
+    [Total Sales],
+    BLANK()
+)</div>
+                <ul>
+                    <li>Y-axis: Products[ProductName]</li>
+                    <li>X-axis: [Top 5 Products Sales]</li>
+                    <li>Sort: Descending by value</li>
+                    <li>Data labels: ON</li>
+                </ul>
+
+                <p><span class="badge">5.4</span> Add Map Visual - Sales by Branch</p>
+                <ul>
+                    <li>Location: Branches[BranchName]</li>
+                    <li>Size: Total Sales</li>
+                    <li>Bubble color: Profit Margin (gradient)</li>
+                    <li>Set map style to "Road" or "Dark"</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 Map Tip:</strong> For Philippine locations, make sure branch names include city/municipality for accurate geocoding (e.g., "Branch - Quezon City")
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>STEP 6: Add Slicers for Interactivity</h3>
+                <p>Add slicers sa left side ng dashboard:</p>
+                
+                <p><span class="badge">Slicer 1</span> <strong>Date Range</strong></p>
+                <ul>
+                    <li>Field: Calendar[Date]</li>
+                    <li>Style: Between (range selector)</li>
+                    <li>Set relative date filter for easy selection</li>
+                </ul>
+
+                <p><span class="badge">Slicer 2</span> <strong>Branch</strong></p>
+                <ul>
+                    <li>Field: Branches[BranchName]</li>
+                    <li>Style: Dropdown (saves space)</li>
+                    <li>Enable "Select All" option</li>
+                </ul>
+
+                <p><span class="badge">Slicer 3</span> <strong>Product Category</strong></p>
+                <ul>
+                    <li>Field: Products[Category]</li>
+                    <li>Style: Vertical list with checkboxes</li>
+                </ul>
+
+                <p><span class="badge">Slicer 4</span> <strong>Payment Method</strong></p>
+                <ul>
+                    <li>Field: Sales_Data[PaymentMethod]</li>
+                    <li>Style: Tile (visual buttons)</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>STEP 7: Format & Polish Dashboard</h3>
+                <p><strong>Consistent Theme:</strong></p>
+                <ul>
+                    <li>View → Themes → Choose "Executive" or create custom</li>
+                    <li>Use company brand colors if available</li>
+                    <li>Keep background simple (white or light gray)</li>
+                </ul>
+
+                <p><strong>Alignment & Spacing:</strong></p>
+                <ul>
+                    <li>Format → Align → Align Left/Right/Top/Bottom</li>
+                    <li>Format → Distribute → Horizontally/Vertically</li>
+                    <li>Use gridlines (View → Gridlines) for precision</li>
+                </ul>
+
+                <p><strong>Add Text Box for Context:</strong></p>
+                <ul>
+                    <li>Insert → Text Box</li>
+                    <li>Type: "Sari-Sari Plus Sales Dashboard | Last Updated: [Date]"</li>
+                    <li>Font: Large (18-24pt), Bold</li>
+                    <li>Position at very top of page</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>STEP 8: Create Page 2 - Detailed Analysis</h3>
+                <p>Add new page for detailed product analysis:</p>
+                
+                <p><span class="badge">Visual 1</span> <strong>Matrix Table</strong></p>
+                <ul>
+                    <li>Rows: Products[Category], Products[ProductName]</li>
+                    <li>Values: Total Sales, Quantity, Profit Margin</li>
+                    <li>Enable drill-down on Category</li>
+                    <li>Apply conditional formatting (data bars for sales)</li>
+                </ul>
+
+                <p><span class="badge">Visual 2</span> <strong>Scatter Chart</strong></p>
+                <ul>
+                    <li>X-axis: Total Sales</li>
+                    <li>Y-axis: Profit Margin</li>
+                    <li>Legend: Products[Category]</li>
+                    <li>Size: Items Sold</li>
+                    <li>This shows "Star Products" (high sales + high margin)</li>
+                </ul>
+
+                <p><span class="badge">Visual 3</span> <strong>Donut Chart</strong></p>
+                <ul>
+                    <li>Legend: Products[Category]</li>
+                    <li>Values: Total Sales</li>
+                    <li>Show % of total</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>STEP 9: Test Interactivity</h3>
+                <p><strong>Testing Checklist:</strong></p>
+                <ul>
+                    <li>✓ Click different slicers - all visuals should update</li>
+                    <li>✓ Click bar in chart - should filter other visuals</li>
+                    <li>✓ Test with extreme filters (single branch, single day)</li>
+                    <li>✓ Verify numbers make sense (no negatives, reasonable values)</li>
+                    <li>✓ Check loading speed - should be under 3 seconds</li>
+                </ul>
+
+                <p><strong>Cross-Filtering Behavior:</strong></p>
+                <ul>
+                    <li>Right-click visual → Edit Interactions</li>
+                    <li>Control which visuals filter each other</li>
+                    <li>Turn off cross-filtering for KPI cards (usually)</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>STEP 10: Save & Publish</h3>
+                <p><span class="badge">10.1</span> Save .pbix file</p>
+                <ul>
+                    <li>File → Save As</li>
+                    <li>Name: "Sari-Sari Plus Dashboard v1.0"</li>
+                    <li>Location: Organized folder (e.g., Documents/PowerBI)</li>
+                </ul>
+
+                <p><span class="badge">10.2</span> Publish to Power BI Service</p>
+                <ul>
+                    <li>Home → Publish</li>
+                    <li>Sign in if needed</li>
+                    <li>Select workspace (My Workspace for personal)</li>
+                    <li>Wait for upload confirmation</li>
+                </ul>
+
+                <p><span class="badge">10.3</span> Set Up Refresh (if data source allows)</p>
+                <ul>
+                    <li>Go to app.powerbi.com</li>
+                    <li>Find your dataset → Settings</li>
+                    <li>Expand "Scheduled refresh"</li>
+                    <li>Set daily refresh at 6:00 AM</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 Success!</strong> Your dashboard is live! Share the link with stakeholders. Get feedback and iterate!
+                </div>
+            </div>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>Keyboard Shortcuts</h3>
+                <ul>
+                    <li><strong>Ctrl + S</strong> - Save file</li>
+                    <li><strong>Ctrl + C / V</strong> - Copy / Paste visual</li>
+                    <li><strong>Ctrl + G</strong> - Group visuals</li>
+                    <li><strong>Ctrl + K</strong> - Format as hyperlink</li>
+                    <li><strong>Alt + Shift + Arrow</strong> - Duplicate visual</li>
+                    <li><strong>Ctrl + Z / Y</strong> - Undo / Redo</li>
+                    <li><strong>F11</strong> - Enter full screen mode</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>Common DAX Patterns</h3>
+                <div class="code-block">// Total Sales
+Total Sales = SUM(Sales[Amount])
+
+// Sales YTD
+Sales YTD = TOTALYTD([Total Sales], Calendar[Date])
+
+// Previous Year
+PY Sales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Calendar[Date]))
+
+// Percentage Growth
+Growth % = DIVIDE([Total Sales] - [PY Sales], [PY Sales], 0)
+
+// Running Total
+Running Total = CALCULATE([Total Sales], FILTER(ALL(Calendar), Calendar[Date] <= MAX(Calendar[Date])))
+
+// Top N
+Top 10 Products = CALCULATE([Total Sales], TOPN(10, Products, [Total Sales]))
+
+// Distinct Count
+Customer Count = DISTINCTCOUNT(Sales[CustomerID])</div>
+            </div>
+
+            <div class="subsection">
+                <h3>Common Errors & Quick Fixes</h3>
+                <ul>
+                    <li><strong>Circular dependency</strong> → Check if measure references itself</li>
+                    <li><strong>Cannot convert value "" to type Number</strong> → Check data types sa Power Query</li>
+                    <li><strong>Relationship needed</strong> → Create relationship sa Model view</li>
+                    <li><strong>Not enough memory</strong> → Close other programs, reduce dataset size</li>
+                    <li><strong>Refresh failed</strong> → Check Gateway connection, verify credentials</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>Filipino Terms Quick Guide</h3>
+                <ul>
+                    <li><strong>Dashboard</strong> = Tableau ng Datos</li>
+                    <li><strong>Report</strong> = Ulat</li>
+                    <li><strong>Visualization</strong> = Biswal / Paglalarawan</li>
+                    <li><strong>Filter</strong> = Pansala / Pumili</li>
+                    <li><strong>Measure</strong> = Sukat / Formula</li>
+                    <li><strong>Refresh</strong> = I-update / Sariwain</li>
+                    <li><strong>Share</strong> = Ibahagi / I-share</li>
+                    <li><strong>Publish</strong> = Ilathala</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>Power BI Licensing Quick Comparison</h3>
+                <ul>
+                    <li><strong>Free</strong> - Personal use only, no sharing</li>
+                    <li><strong>Pro</strong> - ~$10/user/month, collaboration enabled</li>
+                    <li><strong>Premium Per User</strong> - ~$20/user/month, advanced features</li>
+                    <li><strong>Premium Per Capacity</strong> - Organization-wide, large deployments</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>💡 For SMEs:</strong> Start with Power BI Pro. Upgrade to Premium later kung marami nang users.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>Power BI User Guide 2026 - Filipino Edition</strong></p>
+        <p>Para sa karagdagang tulong, bisitahin ang: <strong>docs.microsoft.com/power-bi</strong></p>
+        <p>Created with ❤️ for Filipino Power BI Users</p>
+        <p style="margin-top: 8px; font-size: 10px;">💡 Tip: I-bookmark ang page na ito para mabilis na access!</p>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const allHeaders = document.querySelectorAll('.section-header');
+            const allContents = document.querySelectorAll('.section-content');
+            
+            // Close all other sections
+            allHeaders.forEach((h, index) => {
+                if (h !== header) {
+                    h.classList.remove('active');
+                    allContents[index].classList.remove('active');
+                }
+            });
+            
+            // Toggle current section
+            header.classList.toggle('active');
+            content.classList.toggle('active');
+        }
+
+        // Auto-open first section on load
+        window.addEventListener('load', function() {
+            const firstHeader = document.querySelector('.section-header');
+            if (firstHeader) {
+                toggleSection(firstHeader);
+            }
+        });
+
+        // Smooth scroll to top when clicking header
+        document.querySelector('.header').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
